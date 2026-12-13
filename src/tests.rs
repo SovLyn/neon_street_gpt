@@ -115,7 +115,7 @@ fn traffic_stops_restarts_and_preserves_lane_spacing() {
 fn walkers_pause_resume_and_open_umbrellas_as_rain_builds() {
     let mut sim = Simulation::new(35, 14.0, false);
     assert!(sim.rain().is_empty());
-    assert!(sim.people().chunks_exact(5).all(|p| p[4] == 0.0));
+    assert!(sim.people().as_chunks::<5>().0.iter().all(|p| p[4] == 0.0));
     sim.set_rain(true);
     sim.tick(0.75, false);
     assert_eq!(sim.state()[2], 0.5);
@@ -147,7 +147,7 @@ fn walkers_pause_resume_and_open_umbrellas_as_rain_builds() {
     sim.set_rain(false);
     sim.tick(1.5, false);
     assert!(sim.rain().is_empty());
-    assert!(sim.people().chunks_exact(5).all(|p| p[4] == 0.0));
+    assert!(sim.people().as_chunks::<5>().0.iter().all(|p| p[4] == 0.0));
 }
 
 #[test]
