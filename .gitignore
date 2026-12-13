@@ -1,0 +1,13 @@
+/target/
+/pkg/
+/node_modules/
+/dist/
+/test-results/
+/playwright-report/
+/playwright/.cache/
+/blob-report/
+/.env*
+.*.lock
+/.pi-loop.json
+**/.DS_Store
+/MISSION.md
